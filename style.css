@@ -61,3 +61,10 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,s
  .table-wrap td:last-child{border-bottom:0}
  .table-wrap .actions{flex-wrap:wrap;justify-content:flex-end}
 }
+
+.preview-brand{display:flex;align-items:center;gap:8px}.preview-brand img{width:32px;height:32px;object-fit:contain;border-radius:7px}.preview-brand img[hidden]{display:none}
+.shop-preview[data-template="قالب مدرن"] .shop-preview-hero{background:linear-gradient(120deg,#102a43,#176b70)!important;color:#fff!important;padding:38px 20px;border-radius:0 0 18px 18px}
+.shop-preview[data-template="قالب مدرن"] .shop-preview-hero h3,.shop-preview[data-template="قالب مدرن"] .shop-preview-hero p{color:#fff!important}
+.shop-preview[data-template="قالب کلاسیک"] .shop-preview-head{border-bottom:3px double var(--gold);background:#f8f1e4!important}
+.shop-preview[data-template="قالب کلاسیک"] .shop-preview-hero{background:#f8f1e4!important;border:1px solid #e8dcc5;margin:10px;border-radius:5px}
+.shop-preview[data-template="قالب مینیمال"] .shop-preview-hero{border-radius:0;background:#f2f5f6}
