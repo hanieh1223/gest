@@ -1,0 +1,67 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a43">
+  <title>پنل مدیریت فروشگاه</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+<link rel="stylesheet" href="../ux-reference.css">
+</head>
+<body>
+  <div class="app-shell">
+    <aside class="sidebar" id="sidebar">
+      <div class="brand">
+        <div class="brand-mark">ن</div>
+        <div><strong>نیک‌مارکت</strong><small>پنل مدیریت فروشگاه</small></div>
+        <button class="icon-btn sidebar-close" id="closeSidebar" aria-label="بستن منو">×</button>
+      </div>
+      <div class="store-switch"><span class="store-avatar">ن</span><span><b>فروشگاه نیک‌مارکت</b><small>فروشنده ویژه</small></span><span class="chevron">⌄</span></div>
+      <div class="nav-caption">مدیریت فروشگاه</div>
+      <nav class="side-nav" id="sideNav">
+        <button class="nav-link active" data-page="dashboard"><span class="nav-icon">▦</span> پیشخوان</button>
+        <button class="nav-link" data-page="orders"><span class="nav-icon">▤</span> سفارش‌ها <i>۴</i></button>
+        <button class="nav-link" data-page="buy-requests"><span class="nav-icon">⇄</span> درخواست‌های خرید</button>
+        <button class="nav-link" data-page="inquiries"><span class="nav-icon">⌕</span> استعلام‌های خرید</button>
+        <button class="nav-link" data-page="store-info"><span class="nav-icon">⌂</span> اطلاعات سایت فروشگاه</button>
+        <button class="nav-link" data-page="products"><span class="nav-icon">▣</span> مدیریت محصولات</button>
+        <button class="nav-link" data-page="inventory"><span class="nav-icon">▥</span> موجودی کالا</button>
+        <button class="nav-link" data-page="installments"><span class="nav-icon">◷</span> روش‌ها و محاسبه اقساط</button>
+        <button class="nav-link" data-page="rules"><span class="nav-icon">☷</span> قوانین فروشگاه</button>
+        <button class="nav-link" data-page="banner"><span class="nav-icon">▧</span> مدیریت بنر اصلی</button>
+        <button class="nav-link" data-page="appearance"><span class="nav-icon">◐</span> ظاهر فروشگاه</button>
+        <button class="nav-link" data-page="marketing"><span class="nav-icon">↗</span> بازاریابی</button>
+        <button class="nav-link" data-page="discounts"><span class="nav-icon">％</span> تخفیف‌ها</button>
+        <div class="nav-caption nav-caption-spaced">امور مالی و مشتریان</div>
+        <button class="nav-link" data-page="settlements"><span class="nav-icon">⇅</span> درخواست‌های خرید و تسویه</button>
+        <button class="nav-link" data-page="my-installments"><span class="nav-icon">▤</span> اقساط و پرداخت‌های من</button>
+      </nav>
+      <div class="sidebar-bottom"><div class="help-card"><span>✦</span><b>نیاز به راهنمایی دارید؟</b><small>تیم پشتیبانی کنار شماست.</small><button data-page="support">ارتباط با پشتیبانی</button></div><small class="version">نسخه آزمایشی ۱.۰.۰</small></div>
+    </aside>
+
+    <main class="main-area">
+      <header class="topbar">
+        <div class="topbar-right">
+          <button class="icon-btn mobile-menu" id="openSidebar" aria-label="باز کردن منو">☰</button>
+          <div class="top-brand"><span class="brand-mark small">ن</span><b>نیک‌مارکت</b></div>
+          <div class="global-search"><span>⌕</span><input id="globalSearch" placeholder="جست‌وجو در پنل..." aria-label="جست‌وجو"></div>
+        </div>
+        <div class="top-actions"><a class="btn btn-light btn-sm" href="../storefront.html" style="text-decoration:none">مشاهده قالب فروشگاه</a><button class="btn btn-light btn-sm" id="sellerLogout" type="button">خروج</button>
+          <button class="icon-btn notification" title="اعلان‌ها">♧<em></em></button>
+          <div class="profile"><div class="profile-avatar">م</div><span><b>مدیر فروشگاه</b><small>مدیر کل</small></span><span class="chevron">⌄</span></div>
+        </div>
+      </header>
+      <div class="store-menu"><a href="../storefront.html">مشاهده قالب فروشگاه</a><a href="#" data-page="products">محصولات</a><a href="#" data-page="store-info">فروشگاه‌ها</a><a href="#" data-page="orders">سفارش‌ها</a><a href="#" data-page="rules">شرایط خرید</a><a href="#" data-page="inquiries">استعلام‌ها</a><span class="menu-note">پنل فروشنده</span></div>
+      <section class="content" id="pageContent"></section>
+      <footer class="footer"><div><b>نیک‌مارکت</b><span>؛ همراه هوشمند فروش آنلاین شما</span></div><div class="footer-links"><a href="#">راهنمای استفاده</a><a href="#">قوانین و مقررات</a><a href="#">پشتیبانی</a></div><div class="socials"><span>◎</span><span>◉</span><span>➤</span></div></footer>
+    </main>
+  </div>
+  <div class="toast-wrap" id="toastWrap"></div>
+  <div class="modal-backdrop" id="modalBackdrop"><div class="modal" id="modal"><button class="modal-x" id="modalClose">×</button><div id="modalBody"></div></div></div>
+  <script src="../auth-guard.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>
