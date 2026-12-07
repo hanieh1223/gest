@@ -35,7 +35,7 @@ const seed = {
 function getData(k, fallback){try{return JSON.parse(localStorage.getItem('nik_'+k)) ?? fallback}catch{return fallback}}
 function saveData(k,v){localStorage.setItem('nik_'+k,JSON.stringify(v))}
 let products=getData('products',sampleProducts), orders=getData('orders',seed.orders), requests=getData('requests',seed.requests), discounts=getData('discounts',[]);
-requests=requests.map(r=>{if(r[6]==='جدید'||r[6]==='در حال بررسی')r[6]='در انتظار تأیید خریدار';return r;});
+requests=requests.map(r=>{if(['جدید','در حال بررسی','تأیید اولیه فروشنده'].includes(r[6]))r[6]='در انتظار تأیید خریدار';else if(r[6]==='تأیید شده')r[6]='تأیید شده توسط خریدار';else if(r[6]==='رد شده')r[6]='رد شده توسط خریدار';return r;});
 let currentPage='dashboard';
 const pages={
  dashboard:['پیشخوان فروشنده','نمای کلی عملکرد و کارهای مهم فروشگاه شما'],
