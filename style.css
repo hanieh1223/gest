@@ -43,3 +43,9 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,s
  .task-row .btn{width:100%}
  .nav-submenu{margin-right:15px}
 }
+
+/* Feedback states and compact header */
+.toast.error{background:#9f3030}
+.toast.success{background:#176b55}
+.modal:focus{outline:none}
+@media(max-width:600px){.topbar{gap:8px}.top-actions .btn{padding:7px 9px}}
