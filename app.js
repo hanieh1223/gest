@@ -255,7 +255,7 @@ document.addEventListener('click',e=>{
  switch(b.dataset.action){
  case'add-product':productForm();break;
  case'edit-product':productForm(products.find(x=>x.id===id));break;
- case'delete-product':if(confirm('محصول حذف شود؟')){products=products.filter(x=>x.id!==id);saveData('products',products);render('products');toast('محصول حذف شد.')}break;
+ case'delete-product':{const product=products.find(x=>x.id===id);const inProgress=orders.some(o=>o[2]===product?.name&&!['تکمیل شده','لغو شده'].includes(o[6]));if(inProgress){toast('این محصول سفارش در جریان دارد و فعلاً قابل حذف نیست.');break;}if(confirm('محصول حذف شود؟')){products=products.filter(x=>x.id!==id);saveData('products',products);render('products');toast('محصول حذف شد.')}break;}
  case'view-product':{let p=products.find(x=>x.id===id);modal(p.name,`<img src="${p.img}" style="width:100%;max-height:180px;object-fit:cover;border-radius:10px"><p>${p.cat}</p><b>${money(p.price)}</b><p class="inline-note">موجودی: ${p.stock} | قیمت اقساطی: ${money(p.install)}</p>`);break}
  case'edit-stock':{let p=products.find(x=>x.id===id);modal('ویرایش موجودی',`<form id="stockForm"><div class="field"><label>${p.name}</label><input name="stock" type="number" value="${p.stock}"></div><div class="form-actions"><button class="btn btn-primary">ذخیره</button></div></form>`);$('#stockForm').onsubmit=ev=>{ev.preventDefault();p.stock=Number(new FormData(ev.target).get('stock'));saveData('products',products);closeModal();render('inventory');toast('موجودی به‌روزرسانی شد.')};break}
  case'detail-order':{let o=orders[i];modal('جزئیات سفارش',`<p>شماره سفارش: <b>${o[0]}</b></p><p>خریدار: ${o[1]}</p><p>محصول: ${o[2]}</p><p>مبلغ: ${money(o[3])}</p><p>روش پرداخت: ${o[4]}</p><p>وضعیت: ${badge(o[6])}</p>`);break}
