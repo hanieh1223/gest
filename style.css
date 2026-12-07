@@ -49,3 +49,15 @@ button:focus-visible,a:focus-visible,summary:focus-visible,input:focus-visible,s
 .toast.success{background:#176b55}
 .modal:focus{outline:none}
 @media(max-width:600px){.topbar{gap:8px}.top-actions .btn{padding:7px 9px}}
+
+@media(max-width:600px){
+ .table-wrap{overflow:visible;border:0;background:transparent}
+ .table-wrap table{display:block;min-width:0;width:100%;white-space:normal}
+ .table-wrap thead{display:none}
+ .table-wrap tbody{display:grid;gap:10px}
+ .table-wrap tbody tr{display:grid;grid-template-columns:1fr;background:#fff;border:1px solid var(--line);border-radius:11px;padding:5px 12px;box-shadow:var(--shadow)}
+ .table-wrap td{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;padding:9px 0;white-space:normal;text-align:left;border-bottom:1px solid #eef1f4}
+ .table-wrap td:before{content:attr(data-label);font-weight:700;color:var(--muted);text-align:right;min-width:88px;flex-shrink:0}
+ .table-wrap td:last-child{border-bottom:0}
+ .table-wrap .actions{flex-wrap:wrap;justify-content:flex-end}
+}
