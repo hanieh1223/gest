@@ -182,6 +182,7 @@ function restorePageSettings(page){
  if(page==='store-info')restoreEditableFields($('#storeInfoForm'),'storeInfoSettings');
  if(page==='banner'){
   restoreEditableFields($('#bannerForm'),'bannerSettings');
+  const savedImage=getData('bannerImageData','');if(savedImage&&$('#previewImage'))$('#previewImage').src=savedImage;
   updateBanner();
  }
  if(page==='appearance'){
@@ -249,8 +250,7 @@ document.addEventListener('submit',e=>{
 });
 document.addEventListener('change',e=>{
  if(e.target.id==='bannerUpload'){
-  const file=e.target.files?.[0];
-  if(file&&$('#previewImage'))$('#previewImage').src=URL.createObjectURL(file);
+  const file=e.target.files?.[0];if(!file)return;if(!file.type.startsWith('image/')||file.size>1500*1024){toast('تصویر بنر باید حداکثر ۱٫۵ مگابایت باشد.','error');e.target.value='';return;}const reader=new FileReader();reader.onload=()=>{const image=reader.result;$('#previewImage').src=image;saveData('bannerImageData',image);toast('تصویر برای پیش‌نمایش در همین مرورگر ذخیره شد.');};reader.readAsDataURL(file);
  }
 });
 document.addEventListener('click',e=>{
@@ -272,7 +272,7 @@ document.addEventListener('click',e=>{
  case'inquiry-detail':modal('جزئیات استعلام',`<p>متقاضی: ${seed.inquiries[i][0]}</p><p>روش خرید: ${seed.inquiries[i][1]}</p><p>نتیجه: ${seed.inquiries[i][2]}</p><p>وضعیت پیگیری: ${seed.inquiries[i][5]}</p><p class="inline-note">اطلاعات تماس فقط در صورت رضایت ثبت‌شده متقاضی در دسترس قرار می‌گیرد.</p>`);break;
  case'add-paragraph':$('#paragraphs').insertAdjacentHTML('beforeend',`<div class="paragraph-row"><textarea placeholder="متن پاراگراف جدید..."></textarea><button type="button" class="btn btn-danger btn-sm" data-action="remove-paragraph">حذف</button></div>`);break;
  case'remove-paragraph':b.closest('.paragraph-row').remove();break;
- case'reset-banner':$('#bannerForm').reset();$('#previewImage').src='https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=600&q=80';updateBanner();toast('محتوای پیش‌نمایش بنر بازگردانی شد.');break;
+ case'reset-banner':$('#bannerForm').reset();saveData('bannerImageData','');$('#previewImage').src='https://images.unsplash.com/photo-1494438639946-1ebd1d20bf85?auto=format&fit=crop&w=600&q=80';updateBanner();toast('محتوای پیش‌نمایش بنر بازگردانی شد.');break;
  case'template':$('.template-option').forEach(x=>x.classList.toggle('selected',x===b));toast('قالب برای پیش‌نمایش انتخاب شد.');break;
   case'save-stock-threshold':{const input=$('#stockThreshold'),value=Number(input?.value);if(!Number.isInteger(value)||value<0||value>100000){toast('حد هشدار باید عدد صحیح و غیرمنفی باشد.','error');break;}saveData('inventoryThreshold',value);render('inventory');toast('حد هشدار موجودی ذخیره شد.');break;}
  case'publish-appearance':{const panel=b.closest('.panel');saveData('appearanceSettings',collectEditableFields(panel));saveData('appearanceTemplate',panel.querySelector('.template-option.selected')?.textContent.trim()||'قالب مینیمال');applyAppearancePreview();toast('تنظیمات پیش‌نمایش در همین مرورگر ذخیره شد؛ انتشار در فروشگاه متصل تغییری نکرده است.');break;}
@@ -283,7 +283,7 @@ document.addEventListener('click',e=>{
  }
 });
 document.addEventListener('input',e=>{
- if(['bannerTitle','bannerDesc','bannerButton','bannerImage'].includes(e.target.id))updateBanner();
+ if(['bannerTitle','bannerDesc','bannerButton','bannerImage'].includes(e.target.id))updateBanner();if(e.target.matches('#pageContent input[type="color"]'))applyAppearancePreview();
 });
 function updateBanner(){if(!$('#bannerTitle'))return;$('#previewTitle').textContent=$('#bannerTitle').value;$('#previewDesc').textContent=$('#bannerDesc').value;$('#previewButton').textContent=$('#bannerButton').value;if($('#bannerImage').value)$('#previewImage').src=$('#bannerImage').value}
 function filterOrders(){let q=($('#orderSearch')?.value||'').toLowerCase(),s=$('#orderStatus')?.value||'',d=toAsciiDigits($('#orderDate')?.value||'').replace(/[.-]/g,'/');let list=orders.map((o,i)=>({o,i})).filter(x=>(x.o[0]+x.o[1]).toLowerCase().includes(q)&&(!s||x.o[6]===s)&&(!d||toAsciiDigits(x.o[5]).includes(d)));$('#ordersTable').innerHTML=list.length?table(['شماره سفارش','نام خریدار','محصول خریداری‌شده','مبلغ سفارش','روش پرداخت','تاریخ ثبت سفارش','وضعیت سفارش','عملیات'],list.map(({o,i})=>`<tr><td class="id-cell">${o[0]}</td><td>${o[1]}</td><td>${o[2]}</td><td>${money(o[3])}</td><td>${o[4]}</td><td>${o[5]}</td><td>${badge(o[6])}</td><td><div class="actions"><button class="btn btn-light btn-sm" data-action="detail-order" data-index="${i}">جزئیات</button><button class="btn btn-gold btn-sm" data-action="manage-order" data-index="${i}">مدیریت</button></div></td></tr>`).join('')):empty('هنوز سفارشی ثبت نشده است')}
