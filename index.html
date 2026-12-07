@@ -20,24 +20,52 @@
         <button class="icon-btn sidebar-close" id="closeSidebar" aria-label="بستن منو">×</button>
       </div>
       <div class="store-switch"><span class="store-avatar">ن</span><span><b>فروشگاه نیک‌مارکت</b><small>فروشنده ویژه</small></span><span class="chevron">⌄</span></div>
-      <div class="nav-caption">مدیریت فروشگاه</div>
-      <nav class="side-nav" id="sideNav">
+      <nav class="side-nav" id="sideNav" aria-label="منوی پنل فروشنده">
         <button class="nav-link active" data-page="dashboard"><span class="nav-icon">▦</span> پیشخوان</button>
-        <button class="nav-link" data-page="orders"><span class="nav-icon">▤</span> سفارش‌ها <i>۴</i></button>
-        <button class="nav-link" data-page="buy-requests"><span class="nav-icon">⇄</span> درخواست‌های خرید</button>
-        <button class="nav-link" data-page="inquiries"><span class="nav-icon">⌕</span> استعلام‌های خرید</button>
-        <button class="nav-link" data-page="store-info"><span class="nav-icon">⌂</span> اطلاعات سایت فروشگاه</button>
-        <button class="nav-link" data-page="products"><span class="nav-icon">▣</span> مدیریت محصولات</button>
-        <button class="nav-link" data-page="inventory"><span class="nav-icon">▥</span> موجودی کالا</button>
-        <button class="nav-link" data-page="installments"><span class="nav-icon">◷</span> روش‌ها و محاسبه اقساط</button>
-        <button class="nav-link" data-page="rules"><span class="nav-icon">☷</span> قوانین فروشگاه</button>
-        <button class="nav-link" data-page="banner"><span class="nav-icon">▧</span> مدیریت بنر اصلی</button>
-        <button class="nav-link" data-page="appearance"><span class="nav-icon">◐</span> ظاهر فروشگاه</button>
-        <button class="nav-link" data-page="marketing"><span class="nav-icon">↗</span> بازاریابی</button>
-        <button class="nav-link" data-page="discounts"><span class="nav-icon">％</span> تخفیف‌ها</button>
-        <div class="nav-caption nav-caption-spaced">امور مالی و مشتریان</div>
-        <button class="nav-link" data-page="settlements"><span class="nav-icon">⇅</span> درخواست‌های خرید و تسویه</button>
-        <button class="nav-link" data-page="my-installments"><span class="nav-icon">▤</span> اقساط و پرداخت‌های من</button>
+
+        <details class="nav-group">
+          <summary class="nav-group-toggle"><span class="nav-icon">▤</span><span>فروش و درخواست‌ها</span><span class="nav-group-chevron">⌄</span></summary>
+          <div class="nav-submenu">
+            <button class="nav-link" data-page="orders">سفارش‌ها</button>
+            <button class="nav-link" data-page="buy-requests">درخواست‌های خرید و اقساط</button>
+            <button class="nav-link" data-page="inquiries">استعلام‌های مشتریان</button>
+          </div>
+        </details>
+
+        <details class="nav-group">
+          <summary class="nav-group-toggle"><span class="nav-icon">▣</span><span>محصولات و موجودی</span><span class="nav-group-chevron">⌄</span></summary>
+          <div class="nav-submenu">
+            <button class="nav-link" data-page="products">مدیریت محصولات</button>
+            <button class="nav-link" data-page="inventory">موجودی کالا</button>
+          </div>
+        </details>
+
+        <details class="nav-group">
+          <summary class="nav-group-toggle"><span class="nav-icon">⌂</span><span>مدیریت فروشگاه</span><span class="nav-group-chevron">⌄</span></summary>
+          <div class="nav-submenu">
+            <button class="nav-link" data-page="store-info">اطلاعات فروشگاه</button>
+            <button class="nav-link" data-page="appearance">ظاهر و قالب فروشگاه</button>
+            <button class="nav-link" data-page="banner">بنر صفحه اصلی</button>
+            <button class="nav-link" data-page="marketing">ابزارهای معرفی فروشگاه</button>
+          </div>
+        </details>
+
+        <details class="nav-group">
+          <summary class="nav-group-toggle"><span class="nav-icon">☷</span><span>شرایط فروش</span><span class="nav-group-chevron">⌄</span></summary>
+          <div class="nav-submenu">
+            <button class="nav-link" data-page="installments">روش‌های پرداخت و اقساط</button>
+            <button class="nav-link" data-page="rules">قوانین فروشگاه</button>
+            <button class="nav-link" data-page="discounts">تخفیف‌ها</button>
+          </div>
+        </details>
+
+        <details class="nav-group">
+          <summary class="nav-group-toggle"><span class="nav-icon">⇅</span><span>امور مالی</span><span class="nav-group-chevron">⌄</span></summary>
+          <div class="nav-submenu">
+            <button class="nav-link" data-page="my-installments">قراردادها و اقساط مشتریان</button>
+            <button class="nav-link" data-page="settlements">تسویه‌حساب‌ها</button>
+          </div>
+        </details>
       </nav>
       <div class="sidebar-bottom"><div class="help-card"><span>✦</span><b>نیاز به راهنمایی دارید؟</b><small>تیم پشتیبانی کنار شماست.</small><button data-page="support">ارتباط با پشتیبانی</button></div><small class="version">نسخه آزمایشی ۱.۰.۰</small></div>
     </aside>
