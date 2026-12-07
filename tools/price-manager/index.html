@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102a43">
+  <title>مدیریت قیمت ابزار محمد</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header class="top">
+    <div class="brand"><span class="mark">ق</span><div><strong>مدیریت قیمت ابزار محمد</strong><small>به‌روزرسانی سریع قیمت محصولات</small></div></div>
+    <a href="https://abzarmohamd.ir/" target="_blank" rel="noreferrer">مشاهده سایت ↗</a>
+  </header>
+  <main class="wrap">
+    <section class="intro">
+      <div><span class="eyebrow">PRICE WORKSPACE</span><h1>مرکز مدیریت لیست قیمت</h1><p>قیمت‌ها را بررسی کن، درصد افزایش را اعمال کن و خروجی اکسل/CSV بگیر.</p></div>
+      <div class="date-chip">لیست مبنا: ۱۴۰۵/۰۷/۲۵</div>
+    </section>
+    <section class="stats" aria-live="polite">
+      <article><span>کل اقلام</span><b id="totalCount">۳۶</b></article>
+      <article><span>دارای قیمت</span><b id="pricedCount">۳۶</b></article>
+      <article><span>نیازمند بررسی</span><b id="unmatchedCount">۳۶</b></article>
+      <article class="accent"><span>درصد افزایش</span><b id="percentLabel">۲۰٪</b></article>
+    </section>
+    <section class="panel controls">
+      <div class="control-head"><div><h2>تنظیم قیمت‌ها</h2><p>درصد افزایش قابل تغییر است؛ قیمت پایه تغییر نمی‌کند.</p></div>
+        <label class="percent-field">درصد افزایش <span><input id="percent" type="number" min="-100" step="1" value="20">٪</span></label>
+      </div>
+      <div class="toolbar">
+        <label class="search">⌕ <input id="search" type="search" placeholder="جست‌وجوی نام محصول یا رنگ..."></label>
+        <select id="category"><option value="all">همه دسته‌ها</option><option value="lock">قفل‌ها</option><option value="cylinder">سیلندر و دوپله</option><option value="hinge">لولاها</option></select>
+        <button class="btn secondary" id="reset">بازگشت به قیمت پایه</button>
+        <button class="btn primary" id="exportPrices">دانلود لیست قیمت CSV</button>
+      </div>
+    </section>
+    <section class="panel">
+      <div class="table-head"><div><h2>فهرست محصولات</h2><p>قیمت‌ها به تومان هستند. شناسه و SKU از فایل برون‌بری ووکامرس تکمیل می‌شوند.</p></div><span id="visibleCount" class="count">۳۶ مورد</span></div>
+      <div class="table-scroll"><table><thead><tr><th>نام محصول</th><th>دسته</th><th>قیمت پایه</th><th>قیمت جدید</th><th>شناسه ووکامرس</th><th>SKU</th><th>وضعیت تطبیق</th></tr></thead><tbody id="products"></tbody></table></div>
+      <div class="empty" id="empty" hidden>محصولی با این عبارت پیدا نشد.</div>
+    </section>
+    <section class="panel import-panel">
+      <div class="table-head"><div><h2>تطبیق با محصولات ووکامرس</h2><p>فایل CSV برون‌بری محصولات ووکامرس را بارگذاری کن. تطبیق خودکار فقط بر اساس نام دقیق انجام می‌شود؛ موارد دیگر را دستی بررسی کن.</p></div><span class="safe">بدون اتصال مستقیم به سایت</span></div>
+      <div class="upload-row"><label class="file-btn">انتخاب فایل CSV ووکامرس<input id="wooFile" type="file" accept=".csv,text/csv"></label><span id="fileStatus">هنوز فایلی انتخاب نشده است.</span></div>
+      <div class="notice">این ابزار فعلاً به سایت وصل نیست و هیچ قیمتی را آنلاین تغییر نمی‌دهد. قبل از درون‌ریزی، شناسه و SKU هر محصول را کنترل کن.</div>
+      <button class="btn primary" id="exportWoo" disabled>دانلود CSV به‌روزرسانی ووکامرس</button>
+    </section>
+    <footer>ابزار داخلی مدیریت قیمت • نسخه آزمایشی ۱.۰</footer>
+  </main>
+  <script src="app.js"></script>
+</body>
+</html>
